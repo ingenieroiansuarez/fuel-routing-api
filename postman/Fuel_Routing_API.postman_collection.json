@@ -1,0 +1,440 @@
+{
+    "info": {
+        "name": "Fuel Routing API",
+        "description": "API for calculating optimal fuel routes for trucks",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Calculate Route",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"origin\": \"Seattle, WA\",\n  \"destination\": \"Los Angeles, CA\"\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:8000/api/route/",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "8000",
+                    "path": [
+                        "api",
+                        "route",
+                        ""
+                    ]
+                },
+                "description": "Calculate optimal fuel route from Seattle to Los Angeles"
+            },
+            "response": []
+        },
+        {
+            "name": "Seattle to San Francisco",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"origin\": \"Seattle, WA\",\n  \"destination\": \"San Francisco, CA\"\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:8000/api/route/",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "8000",
+                    "path": [
+                        "api",
+                        "route",
+                        ""
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "Phoenix to Denver",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"origin\": \"Phoenix, AZ\",\n  \"destination\": \"Denver, CO\"\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:8000/api/route/",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "8000",
+                    "path": [
+                        "api",
+                        "route",
+                        ""
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "Portland to San Diego",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"origin\": \"Portland, OR\",\n  \"destination\": \"San Diego, CA\"\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:8000/api/route/",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "8000",
+                    "path": [
+                        "api",
+                        "route",
+                        ""
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "Test Validation - Same Origin/Destination",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"origin\": \"Seattle, WA\",\n  \"destination\": \"Seattle, WA\"\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:8000/api/route/",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "8000",
+                    "path": [
+                        "api",
+                        "route",
+                        ""
+                    ]
+                },
+                "description": "Should return 400 error - origin and destination must be different"
+            },
+            "response": []
+        },
+        {
+            "name": "Test Validation - Missing Fields",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"origin\": \"Seattle, WA\"\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:8000/api/route/",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "8000",
+                    "path": [
+                        "api",
+                        "route",
+                        ""
+                    ]
+                },
+                "description": "Should return 400 error - destination is required"
+            },
+            "response": []
+        },
+        {
+            "name": "Short Route - Seattle to Portland",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"origin\": \"Seattle, WA\",\n  \"destination\": \"Portland, OR\"\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:8000/api/route/",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "8000",
+                    "path": [
+                        "api",
+                        "route",
+                        ""
+                    ]
+                },
+                "description": "Short route demo - 173 miles, no fuel stops needed"
+            },
+            "response": []
+        },
+        {
+            "name": "Cross-Country - New York to Los Angeles",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"origin\": \"New York, NY\",\n  \"destination\": \"Los Angeles, CA\"\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:8000/api/route/",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "8000",
+                    "path": [
+                        "api",
+                        "route",
+                        ""
+                    ]
+                },
+                "description": "Long cross-country route - demonstrates multiple fuel stops"
+            },
+            "response": []
+        },
+        {
+            "name": "East Coast - Boston to Miami",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"origin\": \"Boston, MA\",\n  \"destination\": \"Miami, FL\"\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:8000/api/route/",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "8000",
+                    "path": [
+                        "api",
+                        "route",
+                        ""
+                    ]
+                },
+                "description": "East coast route - Boston to Miami"
+            },
+            "response": []
+        },
+        {
+            "name": "Midwest - Chicago to Dallas",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"origin\": \"Chicago, IL\",\n  \"destination\": \"Dallas, TX\"\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:8000/api/route/",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "8000",
+                    "path": [
+                        "api",
+                        "route",
+                        ""
+                    ]
+                },
+                "description": "Midwest to South route"
+            },
+            "response": []
+        },
+        {
+            "name": "Texas Route - Houston to Austin",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"origin\": \"Houston, TX\",\n  \"destination\": \"Austin, TX\"\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:8000/api/route/",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "8000",
+                    "path": [
+                        "api",
+                        "route",
+                        ""
+                    ]
+                },
+                "description": "Short Texas route - demonstrates geocoding works for any city"
+            },
+            "response": []
+        },
+        {
+            "name": "Pacific Northwest - Seattle to San Francisco",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"origin\": \"Seattle, WA\",\n  \"destination\": \"San Francisco, CA\"\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:8000/api/route/",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "8000",
+                    "path": [
+                        "api",
+                        "route",
+                        ""
+                    ]
+                },
+                "description": "West coast route through I-5 corridor"
+            },
+            "response": []
+        },
+        {
+            "name": "Southern Route - Atlanta to Phoenix",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"origin\": \"Atlanta, GA\",\n  \"destination\": \"Phoenix, AZ\"\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:8000/api/route/",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "8000",
+                    "path": [
+                        "api",
+                        "route",
+                        ""
+                    ]
+                },
+                "description": "Southern cross-country route"
+            },
+            "response": []
+        },
+        {
+            "name": "Cache Test - Repeat Seattle to LA",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"origin\": \"Seattle, WA\",\n  \"destination\": \"Los Angeles, CA\"\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:8000/api/route/",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "8000",
+                    "path": [
+                        "api",
+                        "route",
+                        ""
+                    ]
+                },
+                "description": "Run this after 'Calculate Route' to demonstrate caching - should be <50ms response"
+            },
+            "response": []
+        }
+    ]
+}
